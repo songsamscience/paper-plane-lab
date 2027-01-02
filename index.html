@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="1.10">
+<meta name="version" content="1.11">
 <meta name="description" content="종이 모서리를 끌어 네 가지 종이비행기를 접고, 조건을 하나씩 바꾸어 날리며 비행시간과 비행 거리를 견주는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 종이비행기 접기와 탐구">
 <meta property="og:description" content="종이비행기를 직접 접어 날려 보세요. 무엇을 바꾸면 더 오래, 더 멀리 날까요?">
@@ -108,6 +108,8 @@ body.u8-folded .lay{grid-template-columns:minmax(0,1fr)}body.u8-folded .lay>.u8-
 #foldBtn{position:absolute;z-index:6;right:12px;top:15px}
 body.u8-folded #foldBtn{right:0;top:50%;height:56px;margin-top:-28px;border-radius:var(--r-1) 0 0 var(--r-1);background:var(--surface-2);color:var(--text-1)}
 body.no-panel #foldBtn{display:none}
+/* 기록 칸을 아래로 밀면 글이 단추 밑으로 지나가므로, 단추도 제목과 함께 비켜난다. 키보드로 오면 바탕을 깔고 나타난다 */
+#foldBtn{transition:opacity .15s}body:not(.u8-folded) #foldBtn.u8-under:not(:focus-visible){opacity:0;pointer-events:none}body:not(.u8-folded) #foldBtn.u8-under:focus-visible{background:var(--surface-2);color:var(--text-1)}
 .u8-panel>section:first-child>.u8-head{padding-right:36px}
 @media (min-width:1181px){body.fs:not(.rail-keep){grid-template-columns:0 minmax(0,1fr)}}
 .shutter{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none;animation:shutter .32s var(--ease-out)}
@@ -195,7 +197,7 @@ fieldset.opts{margin:18px 0 0;padding:0;border:0}fieldset.opts legend{padding:0 
   .u8-copy{position:static}
   .toast{bottom:calc(var(--strip-h) + 14px + env(safe-area-inset-bottom))}
   .two-cols{grid-template-columns:1fr}
-  .drawer{width:100vw;height:88dvh;margin:auto 0 0;border-left:0;border-top:1px solid var(--line-1);border-radius:var(--r-3) var(--r-3) 0 0}
+  .drawer{width:100vw;max-width:100%;height:88dvh;margin:auto 0 0;border-left:0;border-top:1px solid var(--line-1);border-radius:var(--r-3) var(--r-3) 0 0}
   .dialog-body{padding:16px 18px 22px}.dialog-head{padding-left:18px}
 }
 @media (max-width:360px){.brand{gap:4px}.social{width:26px}.icon-btn,.topbar .u8-fs{width:31px}.topbar{gap:6px;padding-left:8px}}
@@ -1079,6 +1081,11 @@ const SS = (() => {
     t.innerHTML = one ? '' : SCREENS.map(s => `<button type="button" role="tab" id="tab-${s.id}" data-go="${s.id}" aria-controls="screen-${s.id}" aria-selected="false" tabindex="-1">${icon(s.icon || 'flask')}<span>${s.short || s.label}</span><span class="n num" id="tb-${s.id}" hidden></span></button>`).join('');
     SCREENS.forEach(s => { const b = $('#tab-' + s.id); if (b && s.label !== (s.short || s.label)) { b.title = s.label.replace(/<[^>]*>/g, ''); b.setAttribute('aria-label', b.title); } });
   }
+  /* 기록 칸을 굴리면 접는 단추를 숨긴다(투명한 단추 밑으로 글이 지나가지 않게) */
+  function syncFold() {
+    const b = $('#foldBtn'), p = b && $(`.screen[data-screen="${curScreen}"] .u8-panel`);
+    if (b) b.classList.toggle('u8-under', !!p && p.scrollTop > 4);
+  }
   function go(id) {
     if (!SCREENS.length) return;
     if (!SCREENS.some(s => s.id === id)) id = SCREENS[0].id;
@@ -1087,7 +1094,7 @@ const SS = (() => {
     $$('#tabs [role="tab"]').forEach(t => { const on = t.dataset.go === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     document.body.dataset.screen = id;
     const cur = $(`.screen[data-screen="${id}"]`); document.body.classList.toggle('no-panel', !(cur && cur.querySelector('.u8-panel')));
-    closePops();
+    closePops(); syncFold();
     store.set('screen', id);
     if (CFG.onScreen) CFG.onScreen(id, prev);
     const tb = $('#tab-' + id); if (tb && tb.scrollIntoView && matchMedia('(max-width:760px)').matches) { const nv = $('#tabs'); nv.scrollLeft = tb.offsetLeft - (nv.clientWidth - tb.offsetWidth) / 2; }
@@ -1369,6 +1376,7 @@ const SS = (() => {
     FS = U8.fullscreen($('#fullBtn'), { onChange: () => { if (CFG.onResize) requestAnimationFrame(CFG.onResize); } });
     const fb = $('#foldBtn');
     if (fb && $('.screen .u8-panel')) { fb.hidden = false; FOLD = U8.fold(fb, { name: '기록 칸', key: KEY('fold'), onChange: () => { if (CFG.onResize) requestAnimationFrame(CFG.onResize); } }); }
+    document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('u8-panel')) syncFold(); }, true);
     if (CFG.updates) U8.updates({ app: CFG.title, key: CFG.id, list: CFG.updates });
     if (typeof FX !== 'undefined' && FX.ok) {   // 효과음(sound_v4.js)을 쓰는 실험실만. 처음에는 언제나 꺼져 있다
       const b = $('#soundBtn'), put = on => { const s = on ? '효과음 끄기 (M)' : '효과음 켜기 (M)'; b.innerHTML = icon(on ? 'sound' : 'mute'); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', s); b.title = s; };
@@ -2431,9 +2439,9 @@ const FlyView = (() => {
     wipe() { store.del('fly'); fly = null; queue = 0; open = null; load(); hold = 1; cam = null; if (W) resize(); }, state: () => ({ way, guess, pull: !!pull, c, goal, mode, flying: !!fly, queue, G: G.map(g => ({ n: g.n, c: g.c, runs: g.runs.map(r => [r.d, r.t, r.dv, r.da]) })), rival: rival() && rival().n, judge: $('#judge').textContent, cam }), size: () => [W, H], has: () => G.length + park.G.length > 0 || !!guess, study: () => way === 'size' ? `크기 탐구${guess ? ` · 내 예상 ${guess} cm` : ''}${SZ.filter(s => runsOf(s) >= FIRST).map(s => { const g = G.find(q => q.c.size === s); return ` · ${s} cm ${g.runs.length}번 평균 ${mean(g, 'd').toFixed(2)} m`; }).join('')}` : '', shown, conds: () => c, sum: () => { const g = live(); return { cur: land && g ? land : null, g: g ? { n: g.runs.length, t: mean(g, 't'), d: mean(g, 'd') } : null, judge: $('#judge').textContent }; }, hand: () => at(...held(0)) };
 })();
 
-const APP_VERSION = '1.10', APP_DATE = '2027-01-02';
-const UPDATES = [
-  { v: APP_VERSION, d: APP_DATE, t: ['「크기 탐구」가 생겼어요. 한 변이 5, 10, 15, 20 cm인 종이 가운데 어느 것이 멀리 갈지 먼저 예상하고 날려요.', '3번 날린 뒤 10번까지 이어 날려, 3번 평균과 10번 평균을 견줄 수 있어요.', '끌다가 손을 놓친 채 멈추면 비행기와 종이가 제자리로 돌아가요.'] },
+const APP_VERSION = '1.11', APP_DATE = '2027-01-02';
+const UPDATES = [{ v: '1.11', d: '2027-01-02', t: ['휴대폰에서 이론 책자가 화면 폭에 꼭 맞게 열려요.', '기록 칸을 아래로 내려 볼 때 접는 단추가 글을 가리지 않아요.'] },
+  { v: '1.10', d: '2027-01-02', t: ['「크기 탐구」가 생겼어요. 한 변이 5, 10, 15, 20 cm인 종이 가운데 어느 것이 멀리 갈지 먼저 예상하고 날려요.', '3번 날린 뒤 10번까지 이어 날려, 3번 평균과 10번 평균을 견줄 수 있어요.', '끌다가 손을 놓친 채 멈추면 비행기와 종이가 제자리로 돌아가요.'] },
   { v: '1.00', d: '2026-12-27', t: ['처음 만들었어요.'] },
 ];
 (() => {
