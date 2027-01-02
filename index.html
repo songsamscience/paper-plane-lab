@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="1.00">
+<meta name="version" content="1.10">
 <meta name="description" content="종이 모서리를 끌어 네 가지 종이비행기를 접고, 조건을 하나씩 바꾸어 날리며 비행시간과 비행 거리를 견주는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 종이비행기 접기와 탐구">
 <meta property="og:description" content="종이비행기를 직접 접어 날려 보세요. 무엇을 바꾸면 더 오래, 더 멀리 날까요?">
@@ -260,6 +260,29 @@ fieldset.opts{margin:18px 0 0;padding:0;border:0}fieldset.opts legend{padding:0 
 .grp.now .nm,.grp.now .mv b{font-weight:700;color:var(--text-1)}.grp.now .bar i{background:var(--text-1);opacity:.8}
 .grp.cmp .nm{color:var(--text-1);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}.grp.cmp .bar i{background:var(--text-2);opacity:.75}
 #sizeNote{margin-top:8px;font-size:13px}
+
+/* 탐구 방법 · 크기 탐구 */
+#way+#goal{margin-top:8px}#goal[hidden]{display:none}
+.same{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13px;line-height:1.55}.same dt{font-weight:500;color:var(--text-2)}.same dd{margin:0;color:var(--text-1)}.same b{font-size:14px;font-weight:700}
+.sheets{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:10px;padding:3px;border-radius:var(--r-2);background:var(--surface-2)}
+.sheets button{display:grid;grid-template-rows:62px auto;justify-items:center;align-items:center;gap:4px;padding:4px 0 10px;border:0;border-radius:var(--r-1);background:transparent;color:var(--text-2);font-size:13px;font-weight:500;letter-spacing:.01em;cursor:pointer;touch-action:manipulation}
+.sheets i{width:calc(var(--z)*2.7px);height:calc(var(--z)*2.7px);background:#FBF8F1;box-shadow:0 0 0 1px rgba(60,50,30,.28),0 2px 5px rgba(0,0,0,.28)}
+.sheets button[aria-pressed="true"]{background:var(--surface-0);color:var(--text-1);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.szrows{display:grid}
+.szrows .hd,.szrows button{display:grid;grid-template-columns:54px 40px 1fr 1fr;align-items:center;gap:6px;width:100%;padding:0 8px;text-align:right}
+.szrows .hd{min-height:28px;font-size:12px;font-weight:500;color:var(--text-3)}.szrows .hd span:first-child,.szrows button b{text-align:left}
+.szrows button{min-height:40px;border:0;border-top:1px solid var(--line-1);background:transparent;color:var(--text-2);font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation}
+.szrows button b{font-weight:500;color:var(--text-1)}.szrows button span:last-child{color:var(--text-1)}
+.szrows button[aria-pressed="true"]{border-radius:var(--r-1);background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent);color:var(--text-1)}.szrows button[aria-pressed="true"] b,.szrows .full span:last-child{font-weight:700}
+.szplot{margin-top:14px}.szplot svg{display:block;max-width:100%;height:auto;overflow:visible}
+.szplot text{font:500 12px var(--font-ui);fill:var(--text-2)}.szplot .tx{font-size:13px}.szplot .tx.on{font-weight:700;fill:var(--text-1)}.szplot .me{font-weight:700;fill:var(--text-1)}
+.szplot .bd{fill:var(--surface-2);opacity:.55}.szplot .ln{stroke:var(--line-1);stroke-width:1}.szplot .one{fill:var(--text-2)}.szplot .m3{fill:var(--surface-1);stroke:var(--text-1);stroke-width:2}.szplot .m10{fill:var(--accent)}
+#szKey{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px!important;color:var(--text-2)!important}#szKey[hidden]{display:none}#szKey span{display:inline-flex;align-items:center;gap:5px}#szKey em{font-style:normal}
+#szKey i{border-radius:50%}.k1{width:5px;height:5px;background:var(--text-2)}.k3{width:9px;height:9px;border:2px solid var(--text-1)}.k10{width:12px;height:12px;background:var(--accent)}
+.ends{margin:4px 0 0}.ends dt{font-size:13px;font-weight:700;line-height:1.5;color:var(--text-1)}.ends dd{margin:2px 0 14px;font-size:14px;line-height:1.6;color:var(--text-2)}.ends dd b{font-weight:700;color:var(--text-1)}
+.grp .m3{grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--text-2)}.grp .m3 b{font-weight:700;color:var(--text-1)}
+#yDock.locked .u8-ctl{opacity:.55}#yDock.locked .u8-range{cursor:not-allowed}
+#askSec,#endSec{scroll-margin-top:12px}
 
 </style>
 <style id="u8kit">
@@ -742,10 +765,18 @@ body{letter-spacing:0;line-height:1.6;word-break:keep-all;overflow-wrap:break-wo
     </div>
   </div>
   <aside class="u8-panel" id="panel" aria-label="조건과 기록">
-    <section><h3 class="u8-head">목표</h3>
+    <section><h3 class="u8-head">탐구 방법</h3>
+      <div class="u8-seg goal" id="way" role="group" aria-label="탐구 방법 고르기"><button type="button" data-w="free">자유롭게</button><button type="button" data-w="size">크기 탐구</button></div>
       <div class="u8-seg goal" id="goal" role="group" aria-label="목표 고르기"><button type="button" data-g="t">오래 날리기</button><button type="button" data-g="d">멀리 날리기</button></div></section>
-    <section><h3 class="u8-head">조건</h3><div class="conds" id="conds"></div><p class="u8-say" id="judge" aria-live="polite"></p><p class="note" id="sizeNote" hidden></p></section>
-    <section><h3 class="u8-head">묶음 견주기</h3><div class="groups" id="groups"></div></section>
+    <section id="askSec" hidden><h3 class="u8-head" id="askHd">예상</h3><div id="ask"></div></section>
+    <section id="condSec"><h3 class="u8-head" id="condHd">조건</h3><div class="conds" id="conds"></div><p class="u8-say" id="judge" aria-live="polite"></p><p class="note" id="sizeNote" hidden></p></section>
+    <section id="grpSec"><h3 class="u8-head">묶음 견주기</h3><div class="groups" id="groups"></div></section>
+    <section id="szSec" hidden><h3 class="u8-head">크기마다 날린 거리</h3>
+      <div class="szrows" id="szRows" role="group" aria-label="날릴 크기 고르기"></div>
+      <div class="szplot" id="szPlot"></div>
+      <p class="cap" id="szKey"><span><i class="k1"></i>한 번</span><span><i class="k3"></i>처음 3번 평균</span><span><i class="k10"></i>10번 평균</span><em id="szFrom"></em></p>
+      <p class="cap">실제로 잰 기록이 아니라 모형에서 나온 값이에요.</p></section>
+    <section id="endSec" hidden><h3 class="u8-head">예상과 견주기</h3><dl class="ends" id="endBox"></dl></section>
   </aside>
 </section>
 
@@ -1499,6 +1530,20 @@ const FX = (() => {
   return { play, loop, spark, set, toggle: () => set(!on), isOn: () => on, ok: !!AC, onChange: f => hooks.push(f), peek: () => ({ on, state: ctx ? ctx.state : 'none', vol: out ? out.gain.value : 0, loops: Object.keys(L).map(k => [k, +L[k].v.toFixed(2)]) }) };
 })();
 
+/* ═══════ 끌기 안전장치 (전역 Guard) ═══════ 공통 drag.js v1.3의 안전장치와 같은 규칙. 이 실험실의 끌기는 캔버스·SVG 위에서 직접 다루므로 따로 둔다
+   떼는 신호(pointerup)를 못 받아도 끌기를 끝낸다: 단추가 떨어진 채 움직임 · 같은 기기로 새로 누름 · 잡은 것을 놓침 · 창을 떠남 · 탭을 가림 · Esc
+   cur() = 지금 끄는 포인터 { id, kind } 또는 null · abort() = 놓은 것으로 보지 않고 제자리로 */
+const Guard = (el, cur, abort) => {
+  const stop = () => { if (cur()) abort(); };
+  addEventListener('pointerdown', e => { const p = cur(); if (p && e.isPrimary && p.kind === e.pointerType) abort(); }, true);
+  addEventListener('pointermove', e => { const p = cur(); if (p && p.id === e.pointerId && e.pointerType !== 'touch' && e.buttons === 0) abort(); }, true);
+  el.addEventListener('lostpointercapture', e => { const p = cur(); if (p && p.id === e.pointerId) abort(); });
+  addEventListener('blur', e => { if (e.target === window) stop(); });
+  addEventListener('pagehide', stop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && cur()) { e.preventDefault(); e.stopPropagation(); abort(); } }, true);
+};
+
 /* ═══════ 접기 엔진 (전역 Fold) — _작업/모형/fold.py·fold2.py를 옮긴 것 ═══════
    종이는 볼록 다각형 층의 더미다(아래 → 위). 접는 선으로 자르고, 움직이는 쪽을 뒤집어 맨 위에 거꾸로 쌓는다. 단위 mm, 원점 = 종이 왼쪽 아래, 코 = 위쪽.
    층 = { p:[[x,y]…], e:[변마다 0 종이 끝 · 1 접힌 금], f:1 앞면 · -1 뒷면, m:[[점,점]…] 눌린 금, g:{top,corner…} 어느 단계에서 움직였나, h:'R'|'L' } */
@@ -2068,10 +2113,11 @@ const FoldView = (() => {
     const svg = $('#foldSvg'), at = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const inside = (p, Q) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) if ((Q[i][1] > p[1]) !== (Q[j][1] > p[1]) && p[0] < (Q[j][0] - Q[i][0]) * (p[1] - Q[i][1]) / (Q[j][1] - Q[i][1]) + Q[i][0]) c = !c; return c; };
     const pickAt = p => { let j = null, b = 46; B.flaps.forEach(f => { const h = hold(f, 0), d = Math.hypot(h[0] - p[0], h[1] - p[1]); if (d < b) { b = d; j = f.id[1]; } }); if (j === null) for (const f of B.flaps) if (f.move.some(l => inside(p, l.p.map(q => Paper.proj(cam, [q[0], q[1], 0]))))) { j = f.id[1]; break; } return j; };
-    svg.addEventListener('pointerdown', e => { if (e.button) return; const p = at(e); if (pose) { turn = { x: p[0], y: p[1], x0: p[0], t: performance.now(), yaw: pose.yaw, el: pose.el, h: [[performance.now(), p[0]]] }; pose.go = 0; pose.vx = 0; svg.setPointerCapture(e.pointerId); return; } if (auto) { auto = false; ui(); } const j = pickAt(p); if (j === null) return; if (begin(j, p[0], p[1])) svg.setPointerCapture(e.pointerId); });
-    svg.addEventListener('pointermove', e => { const p = at(e); if (drag) { move(p[0], p[1]); return; } if (turn && pose) { pose.yaw = turn.yaw + (p[0] - turn.x) * .55; pose.el = cl(turn.el + (p[1] - turn.y) * .4, 4, 88); turn.h.push([performance.now(), p[0]]); if (turn.h.length > 6) turn.h.shift(); dirty = true; } });
-    const up = () => { if (drag) { drop(); return; } if (turn && pose) { const h = turn.h, a = h[0], b = h[h.length - 1], v = b[0] > a[0] - 1 ? (b[1] - a[1]) / Math.max(12, performance.now() - a[0]) : 0; if (v > 1.15 && b[1] - turn.x0 > Math.min(130, W * .28) && pose.k >= 1) { pose.fly = .01; FX.play('slide'); } else pose.vx = cl(v * 550, -500, 500); } turn = null; };
-    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', () => { if (drag) { const d = drag; drag = null; run(d.j, d.t, 0, .2); } turn = null; });
+    svg.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary || drag || turn) return; const p = at(e); if (pose) { turn = { id: e.pointerId, kind: e.pointerType, x: p[0], y: p[1], x0: p[0], t: performance.now(), yaw: pose.yaw, el: pose.el, h: [[performance.now(), p[0]]] }; pose.go = 0; pose.vx = 0; svg.setPointerCapture(e.pointerId); return; } if (auto) { auto = false; ui(); } const j = pickAt(p); if (j === null) return; if (begin(j, p[0], p[1])) { drag.id = e.pointerId; drag.kind = e.pointerType; svg.setPointerCapture(e.pointerId); } });
+    const mine = e => { const q = drag || turn; return !!q && q.id === e.pointerId; }, back = () => { if (drag) { const d = drag; drag = null; run(d.j, d.t, 0, .2); ui(); } turn = null; };   // back: 놓은 것으로 보지 않고 접기 전으로
+    svg.addEventListener('pointermove', e => { if (!mine(e)) return; const p = at(e); if (drag) { move(p[0], p[1]); return; } if (turn && pose) { pose.yaw = turn.yaw + (p[0] - turn.x) * .55; pose.el = cl(turn.el + (p[1] - turn.y) * .4, 4, 88); turn.h.push([performance.now(), p[0]]); if (turn.h.length > 6) turn.h.shift(); dirty = true; } });
+    const up = e => { if (!mine(e)) return; if (drag) { drop(); return; } if (turn && pose) { const h = turn.h, a = h[0], b = h[h.length - 1], v = b[0] > a[0] - 1 ? (b[1] - a[1]) / Math.max(12, performance.now() - a[0]) : 0; if (v > 1.15 && b[1] - turn.x0 > Math.min(130, W * .28) && pose.k >= 1) { pose.fly = .01; FX.play('slide'); } else pose.vx = cl(v * 550, -500, 500); } turn = null; };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', e => { if (mine(e)) back(); }); Guard(svg, () => drag || turn, back);
     SS.holdTouch(svg, { when: () => !!drag || !!turn });
     svg.addEventListener('keydown', e => { const c = e.target.closest('.grab'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); if (!anim && !spin) run(+c.dataset.j, 0, 1, .62); } });
     $('#planes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(b.dataset.k); }); $('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(b.dataset.k); });
@@ -2082,7 +2128,7 @@ const FoldView = (() => {
     else if (pose && /^Arrow/.test(e.key)) { e.preventDefault(); pose.go = 0; if (e.key === 'ArrowLeft') pose.yaw -= 12; if (e.key === 'ArrowRight') pose.yaw += 12; if (e.key === 'ArrowUp') pose.el = cl(pose.el + 8, 4, 88); if (e.key === 'ArrowDown') pose.el = cl(pose.el - 8, 4, 88); dirty = true; }
     else if (e.key === 'Backspace') { e.preventDefault(); undo(); }
   }
-  return { draw() { draw(); dirty = true; }, init, step, resize, key, icon3, modelOf, redraw() { dirty = true; paintPlanes(); paintSteps(); }, stop() { auto = false; if (pose) pose.fly = 0; ui(); }, wipe() { store.del('paper'); load(); drag = anim = spin = pose = null; auto = false; cam = null; blink = STILL ? 0 : 2; rebuild(); if (W) { glide(0); paintPlanes(); paintSteps(); ui(); place(); } },
+  return { draw() { draw(); dirty = true; }, init, step, resize, key, icon3, modelOf, redraw() { dirty = true; paintPlanes(); paintSteps(); }, stop() { auto = false; if (drag) { drag = null; dirty = true; place(); } turn = null; if (pose) pose.fly = 0; ui(); }, wipe() { store.del('paper'); load(); drag = anim = spin = pose = null; auto = false; cam = null; blink = STILL ? 0 : 2; rebuild(); if (W) { glide(0); paintPlanes(); paintSteps(); ui(); place(); } },
     state: () => ({ kind, step: B.i, n: P().steps.length, ids: my().map(q => q.join('-')), end: B.end, drag: drag && drag.t, anim: anim && anim.kind, spin: !!spin, yaw: pose && Math.round(pose.yaw), k: pose && pose.k, auto, layers: B.L.length, made: Object.keys(made) }),
     grabs: () => { const r = $('#foldStage').getBoundingClientRect(), z = p => [p[0] + r.x, p[1] + r.y], q = f => { const a = hold(f, 0), b = spot(f), e = hold(f, 1); return [e[0] + b[0] - a[0], e[1] + b[1] - a[1]]; }; return B.flaps.map(f => ({ j: f.id[1], from: z(spot(f)), to: z(q(f)) })); }, now: () => ({ kind, name: Fold.KINDS[kind].name, step: B.end ? '다 접음' : P().steps[B.i].name, i: B.i, n: P().steps.length, end: B.end, made: Object.keys(made).length }), size: () => [W, H] };
 })();
@@ -2094,17 +2140,29 @@ const FlyView = (() => {
   const SIZE = { a4: 'A4', 20: '정사각형 20 cm', 15: '정사각형 15 cm', 10: '정사각형 10 cm', 5: '정사각형 5 cm' }, ELEV = { down: '내림', flat: '그대로', up: '올림' };
   let c = { ...START }, goal = 't', who = 'm', G = [], pickN = null, open = null, tipDone = false, serial = 0;   // G = 묶음 [{ n, c, runs:[{d,t,y,tr}] }]
   let W = 0, H = 0, cam = null, mode = 'aim', pull = null, fly = null, land = null, queue = 0, rest = 0, dirty = true, hold = 1, M = {};
-  const same = (a, b) => ['kind', 'size', 'elev', 'v', 'a'].every(k => a[k] === b[k]), last = () => G[G.length - 1] || null, live = () => { const g = last(); return g && same(g.c, c) ? g : null; };
+  const SZ = [5, 10, 15, 20], MAX = 10, FIRST = 3;   // 크기 탐구: 한 변(cm) · 크기마다 날리는 횟수 · 그 가운데 직접 날리는 횟수
+  let way = 'free', guess = null, park = null, told = '';
+  const same = (a, b) => ['kind', 'size', 'elev', 'v', 'a'].every(k => a[k] === b[k]), last = () => G[G.length - 1] || null, live = () => { if (way === 'size') return G.find(g => same(g.c, c)) || null; const g = last(); return g && same(g.c, c) ? g : null; };   // 크기 탐구에서는 앞서 날린 크기로 되돌아가도 그 기록에 이어 쌓는다
   const mean = (g, k) => g.runs.reduce((s, r) => s + r[k], 0) / g.runs.length, val = k => k === 't' ? ['초', 2] : ['m', 1], fmt = (v, k) => v.toFixed(val(k)[1]) + (k === 't' ? '초' : '\u00a0m');
   const model = (k, s) => { const id = k + (s === 'a4' ? 'a' : 's'); return M[id] || (M[id] = s === 'a4' ? Paper.model(k) : Paper.model(k, 200, 200)); };
 
+  const blank = w => w === 'size' ? { c: { ...START, size: 5 }, goal: 'd', G: [], pickN: null, serial: 0 } : { c: { ...START }, goal: 't', G: [], pickN: null, serial: 0 };
+  const pack = () => ({ c, goal, G, pickN, serial }), wear = o => { ({ c, goal, G, pickN, serial } = o); };
+  const locked = () => way === 'size' && G.length > 0, runsOf = s => { const g = G.find(q => q.c.size === s); return g ? g.runs.length : 0; }, may = () => way === 'free' || (!!guess && runsOf(c.size) < MAX);
+  const head3 = g => g.runs.slice(0, FIRST).reduce((s, r) => s + r[goal], 0) / FIRST, whole = () => way === 'size' && SZ.every(s => runsOf(s) >= MAX), nextSize = () => { const i = SZ.indexOf(c.size); return [1, 2, 3].map(k => SZ[(i + k) % 4]).find(s => runsOf(s) < MAX) || null; };
   function load() {
     const s = store.get('fly', {}) || {}, ok = o => o && Fold.KINDS[o.kind] && SIZE[o.size] && ELEV[o.elev] && o.v >= 2 && o.v <= 8 && o.a >= -10 && o.a <= 30;
-    c = ok(s.c) ? s.c : { ...START }; goal = s.goal === 'd' ? 'd' : 't'; who = s.who === 'f' ? 'f' : 'm'; tipDone = !!s.tip; serial = 0; pickN = s.pick || null;
-    G = (Array.isArray(s.G) ? s.G : []).filter(g => ok(g.c) && g.runs && g.runs.length).map(g => ({ n: g.n, c: g.c, runs: g.runs.map(r => { const f = Fly.go(g.c, r[0], r[1]); return { dv: r[0], da: r[1], d: f.d, t: f.t, y: f.ymax, tr: f.tr }; }) })); serial = G.reduce((m, g) => Math.max(m, g.n), 0);
+    const read = a => (Array.isArray(a) ? a : []).filter(g => ok(g.c) && g.runs && g.runs.length).map(g => ({ n: g.n, c: g.c, cut: g.cut, runs: g.runs.map(r => { const f = Fly.go(g.c, r[0], r[1]); return { dv: r[0], da: r[1], d: f.d, t: f.t, y: f.ymax, tr: f.tr }; }) }));
+    const top = a => a.reduce((m, g) => Math.max(m, g.n), 0), z = s.z || {}, zg = read(z.G).filter(g => SZ.includes(g.c.size)), fg = read(s.G); who = s.who === 'f' ? 'f' : 'm'; tipDone = !!s.tip;
+    const F = { c: ok(s.c) ? s.c : { ...START }, goal: s.goal === 'd' ? 'd' : 't', G: fg, pickN: s.pick || null, serial: top(fg) }, Z = { ...blank('size'), G: zg, serial: top(zg) }; if (ok(z.c) && SZ.includes(z.c.size)) Z.c = z.c;
+    guess = SZ.includes(z.guess) ? z.guess : null; if (!guess) { Z.G = []; Z.serial = 0; } way = z.on ? 'size' : 'free'; wear(z.on ? Z : F); park = z.on ? F : Z;
     const g = live(); land = g ? g.runs[g.runs.length - 1] : null; mode = land ? 'full' : 'aim';
   }
-  const save = () => store.set('fly', { c, goal, who, tip: tipDone, pick: pickN, G: G.map(g => ({ n: g.n, c: g.c, runs: g.runs.map(r => [r.dv, r.da]) })) });
+  const slim = a => a.map(g => ({ n: g.n, c: g.c, cut: g.cut, runs: g.runs.map(r => [r.dv, r.da]) }));
+  const save = () => { const on = way === 'size', F = on ? park : pack(), Z = on ? pack() : park; store.set('fly', { c: F.c, goal: F.goal, who, tip: tipDone, pick: F.pickN, G: slim(F.G), z: { on, guess, c: Z.c, G: slim(Z.G) } }); };
+  function turn(w) {   // 자유롭게 ↔ 크기 탐구. 두 쪽의 기록은 서로 건드리지 않는다
+    if (w === way) return; halt(); const o = park; park = pack(); way = w; wear(o); if (w === 'size' && !G.length) c = { ...c, kind: park.c.kind }; open = null; const g = live(); land = g ? g.runs[g.runs.length - 1] : null; mode = land ? 'full' : 'aim'; hold = 1; dirty = true; save(); ui(); panel();
+  }
 
   /* ── 견주기 ── */
   const LAB = { kind: '접는 방법', size: '종이 크기', elev: '뒷날개', v: '던지는 빠르기', a: '던지는 각도' };
@@ -2127,8 +2185,10 @@ const FlyView = (() => {
   /* ── 조건 칸 · 묶음 막대 ── */
   const OPT = { kind: () => KEYS.map(k => [k, Fold.KINDS[k].name]), size: () => [['a4', 'A4'], ['20', '20'], ['15', '15'], ['10', '10'], ['5', '5']], elev: () => Object.entries(ELEV) };
   function panel() {
+    const Z = way === 'size'; $$('#way button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w === way))); $('#goal').hidden = $('#grpSec').hidden = Z; $('#askSec').hidden = !Z; $('#askHd').hidden = locked(); $('#szSec').hidden = !Z || !guess; $('#condHd').textContent = Z ? '같게 할 조건' : '조건'; if (Z) { sizePanel(); } else $('#endSec').hidden = true;
     $$('#goal button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === goal)));
-    const r = rival(), D = r ? diff(c, r.c) : [], rows = [['kind', '접는 방법', shown.kind(c)], ['size', '종이 크기', shown.size(c)], ['elev', '뒷날개', shown.elev(c)], ['throw', '던지기', `${c.v} m/s · ${c.a}°`]], box = $('#conds'), foc = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.f : null;
+    const r = Z ? null : rival(), D = r ? diff(c, r.c) : [], rows = [['kind', '접는 방법', shown.kind(c)], ['size', '종이 크기', shown.size(c)], ['elev', '뒷날개', shown.elev(c)], ['throw', '던지기', `${c.v} m/s · ${c.a}°`]].filter(q => !Z || q[0] !== 'size'), box = $('#conds'), foc = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.f : null;
+    $('#condSec').hidden = locked(); if (locked()) { box.innerHTML = ''; return; }
     box.innerHTML = rows.map(([k, n, v]) => {
       const ch = k === 'throw' ? D.includes('v') || D.includes('a') : D.includes(k), on = open === k;
       const body = !on ? '' : k === 'throw' ? `<div class="stepper"><span>빠르기</span><button type="button" data-f="v-" data-t="v" data-d="-1" aria-label="빠르기 줄이기">${icon('minus')}</button><b class="num">${c.v} m/s</b><button type="button" data-f="v+" data-t="v" data-d="1" aria-label="빠르기 늘리기">${icon('plus')}</button></div><div class="stepper"><span>각도</span><button type="button" data-f="a-" data-t="a" data-d="-5" aria-label="각도 줄이기">${icon('minus')}</button><b class="num">${c.a}°</b><button type="button" data-f="a+" data-t="a" data-d="5" aria-label="각도 늘리기">${icon('plus')}</button></div>`
@@ -2136,16 +2196,50 @@ const FlyView = (() => {
       return `<div class="cond${ch ? ' diff' : ''}"><button type="button" class="row" data-f="row-${k}" data-open="${k}" aria-expanded="${on}"><span>${n}</span><b class="num">${v}</b>${ch ? '<i>≠ 달라짐</i>' : ''}</button>${on ? `<div class="body">${body}</div>` : ''}</div>`;
     }).join('');
     $$('#conds canvas').forEach(v => { if (v.offsetParent) FoldView.icon3(v, v.dataset.k, v.clientWidth || 44, .7); }); if (foc) { const b = box.querySelector(`[data-f="${foc}"]`); if (b) b.focus({ preventScroll: true }); }
+    $('#judge').hidden = Z; if (Z) { $('#sizeNote').hidden = true; return; }
     const [k, t] = verdict(), j = $('#judge'); j.className = k ? 'u8-say ' + k : 'plain'; if (j.textContent !== t) j.textContent = t;
     groups();
     const n = $('#sizeNote'), sz = r && D.includes('size') && D.length === 1 && live(); n.hidden = !sz; if (sz) n.textContent = '처음 빠르기를 같게 둔 견주기예요. ' + ((c.size > r.c.size) === (mean(sz, 't') > mean(r, 't')) ? '이 모형에서는 종이가 클수록 비행시간이 조금 길었어요. ' : '') + '실제로는 종이 크기에 따라 무게와 휘는 정도도 달라져요. 무거운 비행기를 같은 빠르기로 던지려면 더 세게 던져야 해요.';
+  }
+  const fine = v => v.toFixed(2) + (goal === 't' ? '초' : '\u00a0m');
+  /* ── 크기 탐구: 예상 고르기 · 기록 표 · 그래프 · 예상과 견주기 ── */
+  function swapIn(box, html) { const a = document.activeElement, f = a && box.contains(a) ? a.dataset.f : null; box.innerHTML = html; if (f) { const b = box.querySelector(`[data-f="${f}"]`); if (b) b.focus({ preventScroll: true }); } }
+  function sizePanel() {
+    swapIn($('#ask'), locked() ? `<dl class="same num"><dt>내 예상</dt><dd><b>한 변 ${guess} cm</b></dd><dt>같게 할 조건</dt><dd>${shown.kind(c)} · 뒷날개 ${shown.elev(c)}<br>${c.v} m/s · ${c.a}°</dd></dl>` : `<p>네 가지 정사각형 종이로 같은 비행기를 접어 같은 빠르기로 던져요. 어느 크기가 가장 멀리 갈까요?</p><div class="sheets" role="group" aria-label="가장 멀리 갈 것 같은 크기">${SZ.map(s => `<button type="button" data-f="g${s}" data-g="${s}" aria-pressed="${guess === s}" aria-label="한 변 ${s} cm"><i style="--z:${s}"></i><span class="num">${s} cm</span></button>`).join('')}</div>`);
+    if (!guess) { $('#endSec').hidden = true; return; }
+    const of = s => G.find(q => q.c.size === s && q.runs.length), t3 = g => g && g.runs.length >= FIRST ? fine(head3(g)) : '–', t10 = g => g && g.runs.length >= MAX ? fine(mean(g, goal)) : '–';
+    swapIn($('#szRows'), `<div class="hd" aria-hidden="true"><span>한 변</span><span>횟수</span><span>3번 평균</span><span>10번 평균</span></div>` + SZ.map(s => { const g = of(s), n = g ? g.runs.length : 0; return `<button type="button" class="num${n >= MAX ? ' full' : ''}" data-f="s${s}" data-s="${s}" aria-pressed="${c.size === s}" aria-label="한 변 ${s} cm 날리기. ${n}번 날림${n >= FIRST ? `, 처음 3번 평균 ${head3(g).toFixed(2)}미터` : ''}${n >= MAX ? `, 10번 평균 ${mean(g, goal).toFixed(2)}미터` : ''}"><b>${s} cm</b><span>${n}번</span><span>${t3(g)}</span><span>${t10(g)}</span></button>`; }).join(''));
+    chart(); ending();
+  }
+  function chart() {   // 가로축 = 한 변, 세로축 = 비행 거리. 작은 점 = 한 번 한 번, 속 빈 큰 점 = 처음 3번 평균, 꽉 찬 큰 점 = 10번 평균
+    const box = $('#szPlot'), all = G.flatMap(g => g.runs.map(r => r.d)); $('#szKey').hidden = !all.length; if (!all.length) { box.innerHTML = '<p class="u8-empty">날리면 여기에 점이 찍혀요.</p>'; return; }
+    let lo = Math.max(0, Math.floor(Math.min(...all) - .25)), hi = Math.ceil(Math.max(...all) + .15); while (hi - lo < 3) { if (lo > 0 && Math.min(...all) - lo < hi - Math.max(...all)) lo--; else hi++; }
+    const w = Math.max(240, box.clientWidth || 300), h = 196, x0 = 30, y0 = h - 38, y1 = 24, X = i => x0 + (w - x0) * (i + .5) / 4, Y = d => y0 - (d - lo) / (hi - lo) * (y0 - y1), st = hi - lo > 12 ? 4 : hi - lo > 6 ? 2 : 1; let o = '';
+    for (let d = lo; d <= hi; d += st) o += `<line class="ln" x1="${x0}" x2="${w}" y1="${Y(d)}" y2="${Y(d)}"/><text x="${x0 - 7}" y="${Y(d) + 4}" text-anchor="end">${d}</text>`;
+    o = [1, 3].map(i => `<rect class="bd" x="${x0 + (w - x0) * i / 4}" y="${y1 - 4}" width="${(w - x0) / 4}" height="${y0 - y1 + 4}"/>`).join('') + o;   // 크기마다 칸을 옅게 나눈다
+    SZ.forEach((s, i) => {
+      const g = G.find(q => q.c.size === s), x = X(i); o += `<text class="tx${s === c.size ? ' on' : ''}" x="${x}" y="${y0 + 17}" text-anchor="middle">${s} cm</text>${guess === s ? `<text class="me" x="${x}" y="${y0 + 33}" text-anchor="middle">내 예상</text>` : ''}`; if (!g) return;
+      g.runs.forEach((r, k) => { o += `<circle class="one" cx="${(x + ((k * .618) % 1 - .5) * 18).toFixed(1)}" cy="${Y(r.d).toFixed(1)}" r="2.5"/>`; });
+      if (g.runs.length >= FIRST) o += `<circle class="m3" cx="${x - 19}" cy="${Y(head3(g)).toFixed(1)}" r="5.5"/>`; if (g.runs.length >= MAX) o += `<circle class="m10" cx="${x + 19}" cy="${Y(mean(g, 'd')).toFixed(1)}" r="6.5"/>`;
+    });
+    box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="종이 한 변의 길이와 비행 거리 그래프"><text x="0" y="11">비행 거리(m)</text>${o}</svg>`; const z = $('#szFrom'); z.hidden = !lo; z.textContent = lo ? `세로축은 ${lo} m부터예요. 0부터 그릴 때보다 차이가 커 보여요.` : '';
+  }
+  function seen() {   // 본 것: 학생이 날린 값만으로 적는다
+    const A = SZ.map(s => { const g = G.find(q => q.c.size === s), v = g.runs.map(r => r.d); return { s, m: mean(g, 'd'), a: Math.min(...v), b: Math.max(...v) }; }), R = A.slice().sort((p, q) => q.m - p.m), hit = (p, q) => p.a <= q.b && q.a <= p.b, up = A.every((p, i) => !i || p.m > A[i - 1].m), pairs = A.slice(1).map((p, i) => [A[i], p]).filter(p => hit(...p));
+    return { up, top: R[0].s, text: `평균이 가장 먼 것은 <b>${R[0].s} cm</b>(${fine(R[0].m)}), 가장 가까운 것은 <b>${R[3].s} cm</b>(${fine(R[3].m)})예요. ${up ? '종이가 클수록 평균이 조금씩 멀어졌어요.' : '크기의 차례와 거리의 차례가 꼭 맞지는 않았어요.'}${pairs.length ? ` ${pairs.map(p => `${p[0].s} cm와 ${p[1].s} cm`).join(', ')}는 한 번 한 번의 값이 서로 겹쳐요.` : ''}` };
+  }
+  function ending() {
+    const on = SZ.every(s => runsOf(s) >= FIRST); $('#endSec').hidden = !on; if (!on) return; const S = seen(), F = whole() ? SZ.map(s => { const g = G.find(q => q.c.size === s); return [s, Math.abs(head3(g) - mean(g, 'd'))]; }).sort((a, b) => b[1] - a[1])[0] : null;
+    $('#endBox').innerHTML = `<dt>내 예상</dt><dd>한 변 <b class="num">${guess} cm</b>가 가장 멀리 갈 것 같아요.</dd><dt>본 것</dt><dd class="num">${S.text} ${F ? `처음 3번 평균과 10번 평균은 많게는 ${fine(F[1])}(${F[0]} cm) 달랐어요.` : '아직 10번까지 날리지 않은 크기가 있어요. 마저 날려 평균이 어떻게 달라지는지 보세요.'}</dd>
+<dt>과학의 설명</dt><dd>같은 종이로 같은 모양을 접으면 무게와 날개 넓이가 같은 비율로 커져요. 그래서 큰 비행기도 작은 비행기와 비슷하게 날고, 한 변이 네 배가 되어도 거리가 네 배가 되지는 않아요. ${S.up ? '이 모형에서는 작은 비행기일수록 공기 저항의 영향을 더 크게 받고 앞머리가 빨리 숙여져 조금 덜 날아갔어요.' : '던지는 빠르기와 각도에 따라 가장 멀리 가는 크기가 달라지기도 해요.'} 여러 번 재어 평균을 내면 우연히 생긴 차이의 영향을 줄일 수 있어요.</dd>
+<dt>실제와 다른 점</dt><dd>모형에서 나온 값이고, 처음 빠르기를 모두 같게 두었어요. 실제로는 종이 크기에 따라 무게와 휘는 정도도 달라져요. 무거운 비행기를 같은 빠르기로 던지려면 더 세게 던져야 해요. 그래서 실제로는 큰 비행기가 꼭 더 멀리 가는 것은 아니에요.</dd>`.replace(/(\d) cm/g, '$1\u00a0cm');
   }
   function groups() {
     const box = $('#groups'); if (!G.length) { box.innerHTML = '<p class="u8-empty">아직 기록이 없어요. 비행기를 끌었다 놓아 보세요.</p>'; return; }
     const g0 = live(), r = rival(), top = Math.max(...G.flatMap(g => g.runs.map(x => x[goal]))) * 1.04, base = G[0].c, vary = Object.keys(LAB).filter(k => G.some(g => g.c[k] !== base[k]));
     box.innerHTML = `<p class="cap unit">${goal === 't' ? '비행시간의 평균(초)' : '비행 거리의 평균(m)'} · 점은 한 번 한 번의 값</p>` + G.slice().reverse().map(g => {
       const name = (vary.length ? vary : ['kind']).map(k => shown[k](g.c)).join(' · '), m = mean(g, goal), o = goal === 't' ? 'd' : 't', cls = g === g0 ? 'now' : g === r ? 'cmp' : '';
-      return `<button type="button" class="grp ${cls}" data-n="${g.n}" aria-pressed="${g === r}" aria-label="묶음 ${g.n}, ${name}, ${g.runs.length}번, 평균 비행시간 ${mean(g, 't').toFixed(2)}초, 평균 비행 거리 ${mean(g, 'd').toFixed(1)}미터"><span class="nm">${name}</span><span class="ct num">${g.runs.length}번</span><span class="bar"><i style="width:${(m / top * 100).toFixed(1)}%"></i>${g.runs.map(x => `<em style="left:${(x[goal] / top * 100).toFixed(1)}%"></em>`).join('')}</span><span class="mv num"><b>${fmt(m, goal)}</b><small>${fmt(mean(g, o), o)}</small></span></button>`;
+      return `<button type="button" class="grp ${cls}" data-n="${g.n}" aria-pressed="${g === r}" aria-label="묶음 ${g.n}, ${name}, ${g.runs.length}번, 평균 비행시간 ${mean(g, 't').toFixed(2)}초, 평균 비행 거리 ${mean(g, 'd').toFixed(1)}미터"><span class="nm">${name}</span><span class="ct num">${g.runs.length}번</span><span class="bar"><i style="width:${(m / top * 100).toFixed(1)}%"></i>${g.runs.map(x => `<em style="left:${(x[goal] / top * 100).toFixed(1)}%"></em>`).join('')}</span><span class="mv num"><b>${fmt(m, goal)}</b><small>${fmt(mean(g, o), o)}</small></span>${g.runs.length >= MAX && !g.cut ? `<span class="m3 num">처음 3번 평균 <b>${fine(head3(g))}</b> · ${g.runs.length}번 평균 <b>${fine(m)}</b></span>` : ''}</button>`;
     }).join('') + (G.length > 1 ? '<p class="cap">막대를 누르면 그 묶음과 견주어요.</p>' : '');
   }
 
@@ -2153,12 +2247,14 @@ const FlyView = (() => {
     const wb = $('#who'); wb.hidden = !Art.soon() && !(Art.get('throwerf-ready') && Art.get('throwerf-release') && Art.get('thrower-ready')); $$('#who button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w === who)));
     const g = live(), k = goal, o = k === 't' ? 'd' : 't', set = (e, s) => { if (e.textContent !== s) e.textContent = s; }; let cur = fly ? { t: fly.t, d: fly.x } : land && g ? { t: land.t, d: land.d } : { t: 0, d: 0 };
     set($('#vMain'), cur[k].toFixed(val(k)[1])); set($('#vUnit'), val(k)[0]); const nm = { t: '비행시간', d: '비행 거리' }, S = `${nm[o]} <b>${fmt(cur[o], o)}</b>`, e = $('#vOther'); if (e._s !== S) { e._s = S; e.innerHTML = S; }
-    const T = g && g.runs.length > 1 ? `${g.runs.length}번 평균 <b>${fmt(mean(g, k), k)}</b>` : '', q = $('#vMean'); if (q._s !== T) { q._s = T; q.innerHTML = T; }
+    const Z = way === 'size', n = g ? g.runs.length : 0, T = (Z && guess ? `한 변 ${c.size} cm${n > 1 ? ' · ' : ''}` : '') + (n > 1 ? `${n}번 평균 <b>${fmt(mean(g, k), k)}</b>` : ''), q = $('#vMean'); if (q._s !== T) { q._s = T; q.innerHTML = T; }
     const z = pull && pull.on ? pull : c; set($('#oV'), `${z.v} m/s`); set($('#oA'), `${z.a}°`); [['rV', z.v], ['rA', z.a]].forEach(([id, v]) => { const r = $('#' + id); if (+r.value !== v) r.value = v; SS.fillRange(r); }); $('#rV').setAttribute('aria-valuetext', `초속 ${z.v}미터`); $('#rA').setAttribute('aria-valuetext', `${z.a}도`);
-    const b = $('#yGo'), t = g ? '똑같이 다시' : '날리기'; set(b, t); b.disabled = !!fly || queue > 0; $('#yThree').disabled = !!fly || queue > 0; $('#yReset').disabled = !G.length && same(c, START);
-    let line = ''; if (pull && pull.on) line = '놓으면 날아가요. 길게 끌수록 빨라져요.'; else if (fly) line = goal === 't' ? '얼마나 오래 떠 있는지 보세요.' : '어디까지 가는지 바닥 눈금을 보세요.';
-    else if (!G.length) line = '비행기를 왼쪽으로 끌었다 놓아 보세요.'; else if (!g) line = '조건을 바꿨어요. 같은 조건으로 3번 날려요.'; else if (g.runs.length < 3) line = '한 번으로는 몰라요. 똑같이 다시 날려 보세요.'; else line = '3번의 평균이 나왔어요. 조건을 하나만 바꿔요.';
-    set($('#yLine'), line); const tp = $('#yTip'), show = !tipDone && !pull && !fly && !G.length; tp.hidden = !show; if (show && cam) { const p = at(...held(0)), w = tp.offsetWidth / 2 + 6; const x = cl(p[0], w, W - w); const tight = p[1] - 36 - tp.offsetHeight < 2; tp.classList.toggle('side', tight); tp.style.left = (tight ? p[0] + w + 44 : x) + 'px'; tp.style.top = (tight ? p[1] + 30 + tp.offsetHeight : p[1] - 34) + 'px'; tp.style.setProperty('--ax', p[0] - x + 'px'); }   // 낮은 화면에서는 머리 위 대신 비행기 앞쪽 아래에 놓는다
+    const busy = !!fly || queue > 0, b = $('#yGo'), t = Z && !guess ? '예상 고르기' : Z && n >= MAX ? (whole() ? '결과 보기' : '다음 크기로') : g ? '똑같이 다시' : '날리기'; set(b, t); b.disabled = busy;
+    const b3 = $('#yThree'), ten = Z || (n >= FIRST && n < MAX); set(b3, ten ? '10번까지 날리기' : '3번 날리기'); b3.disabled = busy || (Z && (n < FIRST || n >= MAX)); $('#rV').disabled = $('#rA').disabled = locked(); $('#yDock').classList.toggle('locked', locked()); $('#yReset').disabled = Z ? !guess : !G.length && same(c, START);
+    let line = ''; if (pull && pull.on) line = Z ? '놓으면 날아가요. 빠르기와 각도는 늘 같아요.' : '놓으면 날아가요. 길게 끌수록 빨라져요.'; else if (queue > 0 && rush > 3) line = `이어서 날리고 있어요. 지금까지 ${n}번`; else if (fly) line = goal === 't' ? '얼마나 오래 떠 있는지 보세요.' : '어디까지 가는지 바닥 눈금을 보세요.';
+    else if (Z) line = !guess ? '어느 크기가 가장 멀리 갈지 먼저 골라요.' : whole() ? '네 크기를 모두 날렸어요. 예상과 견주어 보세요.' : n >= MAX ? `${c.size} cm를 10번 날렸어요. 다음 크기로 가요.` : n >= FIRST ? '처음 3번의 평균이 나왔어요. 10번까지 이어 날려요.' : n ? `${c.size} cm를 ${n}번 날렸어요. 3번까지는 직접 날려요.` : `한 변 ${c.size} cm 비행기를 왼쪽으로 끌었다 놓아요.`;
+    else if (!G.length) line = '비행기를 왼쪽으로 끌었다 놓아 보세요.'; else if (!g) line = '조건을 바꿨어요. 같은 조건으로 3번 날려요.'; else if (g.runs.length < 3) line = '한 번으로는 몰라요. 똑같이 다시 날려 보세요.'; else if (g.runs.length < MAX) line = '3번의 평균이 나왔어요. 조건을 하나만 바꿔요.'; else line = '10번의 평균이 나왔어요. 처음 3번의 평균과 견주어 보세요.';
+    set($('#yLine'), line); const tp = $('#yTip'), show = !tipDone && !pull && !fly && !G.length && may(); tp.hidden = !show; if (show && cam) { const p = at(...held(0)), w = tp.offsetWidth / 2 + 6; const x = cl(p[0], w, W - w); const tight = p[1] - 36 - tp.offsetHeight < 2; tp.classList.toggle('side', tight); tp.style.left = (tight ? p[0] + w + 44 : x) + 'px'; tp.style.top = (tight ? p[1] + 30 + tp.offsetHeight : p[1] - 34) + 'px'; tp.style.setProperty('--ax', p[0] - x + 'px'); }   // 낮은 화면에서는 머리 위 대신 비행기 앞쪽 아래에 놓는다
   }
 
   /* ── 카메라: 던지기 전에는 가까이, 나는 동안 물러나고, 내리면 자취 전체를 보인다 ── */
@@ -2282,24 +2378,29 @@ const FlyView = (() => {
 
   /* ── 던지기 ── */
   function launch(quick) {
-    if (fly) return; let g = live(); if (!g) { g = { n: ++serial, c: { ...c }, runs: [] }; G.push(g); if (G.length > 5) G.shift(); }
+    if (fly || !may()) return; let g = live(); if (!g) { g = { n: ++serial, c: { ...c }, runs: [] }; G.push(g); if (G.length > 5) G.shift(); }
     const dv = (Math.random() * 2 - 1) * .03, da = (Math.random() * 2 - 1) * 1.5, f = Fly.go(c, dv, da), run = { dv, da, d: f.d, t: f.t, y: f.ymax, tr: f.tr };
     if (!tipDone) { tipDone = true; } if (!g.runs.length) g.fresh = 1; fly = { run, t: 0, x: 0, y: HAND, th: f.tr[0][3], quick, g }; land = null; pull = null; mode = 'fly'; hold = 0; dirty = true; FX.play('slide', { r: .6 }); ui();
   }
   function touchdown() {
-    const { run, g } = fly; g.runs.push(run); if (g.runs.length > 12) g.runs.shift(); land = run; fly = null; rest = 0; FX.play('tick', { r: .5 }); FX.play('grain', { v: .3 }); mode = 'full'; save(); ui(); panel();
-    if (queue > 0) queue--; if (queue <= 0) { queue = 0; if (g.runs.length === 3) FX.play('record'); announce(`비행시간 ${run.t.toFixed(2)}초, 비행 거리 ${run.d.toFixed(1)}미터. ${$('#judge').textContent}`); } ui();
+    const { run, g } = fly; g.runs.push(run); if (g.runs.length > 12) { g.runs.shift(); g.cut = 1; } land = run; fly = null; rest = 0; FX.play('tick', { r: .5 }); FX.play('grain', { v: .3 }); mode = 'full'; save(); ui(); panel();
+    if (queue > 0) queue--; if (queue <= 0) { queue = 0; if (g.runs.length === 3 || g.runs.length === MAX) FX.play('record'); ui(); announce(way === 'size' ? `한 변 ${g.c.size} 센티미터, ${g.runs.length}번째 비행 거리 ${run.d.toFixed(1)}미터. ${$('#yLine').textContent}` : `비행시간 ${run.t.toFixed(2)}초, 비행 거리 ${run.d.toFixed(1)}미터. ${$('#judge').textContent}`); } ui();
   }
-  function three() { if (fly || queue) return; queue = 3; launch(true); ui(); }
+  let rush = 2.4;   // 이어 날릴 때 몇 배로 빨리 보이나
+  function three() { if (fly || queue || !may()) return; const g = live(), n = g ? g.runs.length : 0, ten = n >= FIRST && n < MAX; if (way === 'size' && !ten) return; queue = ten ? MAX - n : 3; rush = ten ? 4.5 : 2.4; launch(rush); ui(); }
+  const show = e => { if (document.body.classList.contains('u8-folded')) $('#foldBtn').click(); e.scrollIntoView({ block: 'start', behavior: STILL ? 'auto' : 'smooth' }); };
+  function main() {   // 채운 단추 하나: 크기 탐구에서는 다음에 할 일을 차례로 이어 준다
+    if (fly || queue) return; if (way === 'size') { if (!guess) { show($('#askSec')); const b = $('#ask button'); if (b) b.focus({ preventScroll: true }); return; } if (whole()) { show($('#endSec')); return; } if (runsOf(c.size) >= MAX) { const s = nextSize(); if (s) { put('size', s); announce(`한 변 ${s} 센티미터 비행기를 들었어요.`); } return; } } launch();
+  }
   function sample(tr, t) { const i = cl(Math.floor(t / .01), 0, tr.length - 2), a = tr[i], b = tr[i + 1], u = cl((t - a[0]) / ((b[0] - a[0]) || 1), 0, 1); return a.map((v, j) => v + (b[j] - v) * u); }
   function put(k, v) { if (c[k] === v) return; c = { ...c, [k]: v }; queue = 0; const g = live(); land = g ? g.runs[g.runs.length - 1] : null; if (!fly) { mode = pull ? 'aim' : land ? 'full' : 'aim'; hold = 1; } if (pickN && g && g.n === pickN) pickN = null; dirty = true; save(); ui(); panel(); }
-  function reset() { const old = { c, G, land, mode, pickN, serial }; c = { ...START }; G = []; land = null; fly = null; queue = 0; pickN = null; serial = 0; mode = 'aim'; hold = 1; open = null; dirty = true; save(); ui(); panel(); SS.toast('기록을 비우고 처음 조건으로 돌아왔어요.', { action: '되돌리기', onAction: () => { ({ c, G, land, mode, pickN, serial } = old); fly = null; dirty = true; save(); ui(); panel(); } }); }
+  function reset() { const old = { c, G, land, mode, pickN, serial }, og = guess, ow = way; guess = way === 'size' ? null : guess; c = way === 'size' ? { ...START, kind: c.kind, size: 5 } : { ...START }; G = []; land = null; fly = null; queue = 0; pickN = null; serial = 0; mode = 'aim'; hold = 1; open = null; dirty = true; save(); ui(); panel(); SS.toast(way === 'size' ? '예상과 기록을 비웠어요.' : '기록을 비우고 처음 조건으로 돌아왔어요.', { action: '되돌리기', onAction: () => { if (way !== ow) turn(ow); guess = og; ({ c, G, land, mode, pickN, serial } = old); fly = null; dirty = true; save(); ui(); panel(); } }); }
 
   function step(dt) {
     if (!W) return;
     if (fly) {
-      const sp = fly.quick ? 2.4 : 1; fly.t += dt * sp; if (fly.t >= fly.run.t) { fly.t = fly.run.t; fly.x = fly.run.d; ui(); touchdown(); } else { const q = sample(fly.run.tr, fly.t); fly.x = q[1]; fly.y = q[2]; fly.th = q[3]; ui(); } dirty = true;
-    } else if (land) { const b = rest; rest += dt; if (b < 1.2) dirty = true; if (queue > 0 && rest > .28) launch(true); if (hold < 1 && rest > .7 && !queue) { hold = Math.min(1, hold + dt * 4); dirty = true; } }
+      const sp = fly.quick || 1; fly.t += dt * sp; if (fly.t >= fly.run.t) { fly.t = fly.run.t; fly.x = fly.run.d; ui(); touchdown(); } else { const q = sample(fly.run.tr, fly.t); fly.x = q[1]; fly.y = q[2]; fly.th = q[3]; ui(); } dirty = true;
+    } else if (land) { const b = rest; rest += dt; if (b < 1.2) dirty = true; if (queue > 0 && rest > (rush > 3 ? .14 : .28)) launch(rush); if (hold < 1 && rest > .7 && !queue) { hold = Math.min(1, hold + dt * 4); dirty = true; } }
     if (swap !== null && !STILL) { const to = !fly && hold > .02 ? 0 : 1; if (swap !== to) { swap = to ? Math.min(1, swap + dt / FADE) : Math.max(0, swap - dt / FADE); dirty = true; } }
     if (glide(dt)) { dirty = true; if (!tipDone) ui(); } if (dirty) { dirty = false; draw(); }
   }
@@ -2307,27 +2408,34 @@ const FlyView = (() => {
 
   function init() {
     load(); $('#yReset').innerHTML = icon('reset'); const st = $('#flyStage');
-    st.addEventListener('pointerdown', e => { if (e.button || fly || queue || e.target.closest('button')) return; pull = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, v: c.v, a: c.a }; st.setPointerCapture(e.pointerId); });
+    st.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary || pull || fly || queue || e.target.closest('button')) return; pull = { id: e.pointerId, kind: e.pointerType, x: e.clientX, y: e.clientY, on: false, v: c.v, a: c.a }; st.setPointerCapture(e.pointerId); });
     st.addEventListener('pointermove', e => {
-      if (!pull) return; const dx = pull.x - e.clientX, dy = e.clientY - pull.y, l = Math.hypot(dx, dy), max = cl(Math.min(W * .3, H * .5), 90, 190); const on = l > 14 && dx > -6; if (on && !pull.on) { mode = 'aim'; land = null; hold = 1; $('#yTip').hidden = true; } if (!on && !pull.on) return;
-      pull.on = on || pull.on; pull.back = !on; if (on) { pull.v = Math.round(2 + cl((l - 14) / max, 0, 1) * 6); pull.a = cl(Math.round(Math.atan2(dy, Math.max(dx, 1)) * 180 / Math.PI / 5) * 5, -10, 30); } const s = pull.v * 100 + pull.a; if (pull.s !== undefined && pull.s !== s) FX.play('slide', { v: .6 }); pull.s = s; dirty = true; ui();
+      if (!pull || e.pointerId !== pull.id) return; const dx = pull.x - e.clientX, dy = e.clientY - pull.y, l = Math.hypot(dx, dy), max = cl(Math.min(W * .3, H * .5), 90, 190); const on = l > 14 && dx > -6; if (on && !may()) { if (dx > Math.abs(dy)) { const t = guess ? '이 크기는 10번을 모두 날렸어요. 다른 크기를 골라요.' : '어느 크기가 가장 멀리 갈지 먼저 골라요.'; up(false); SS.toast(t); } return; } if (on && !pull.on) { mode = 'aim'; land = null; hold = 1; $('#yTip').hidden = true; } if (!on && !pull.on) return;
+      pull.on = on || pull.on; pull.back = !on; if (on && way === 'free') { pull.v = Math.round(2 + cl((l - 14) / max, 0, 1) * 6); pull.a = cl(Math.round(Math.atan2(dy, Math.max(dx, 1)) * 180 / Math.PI / 5) * 5, -10, 30); } const s = pull.v * 100 + pull.a; if (pull.s !== undefined && pull.s !== s) FX.play('slide', { v: .6 }); pull.s = s; dirty = true; ui();
     });
     const up = ok => { if (!pull) return; const p = pull; pull = null; if (p.on && !p.back && ok) { put('v', p.v); put('a', p.a); launch(); } else { const g = live(); if (g && !fly) { land = g.runs[g.runs.length - 1]; mode = 'full'; } dirty = true; ui(); } };
-    st.addEventListener('pointerup', () => up(true)); st.addEventListener('pointercancel', () => up(false)); SS.holdTouch(st, { axis: 'x', when: () => !!pull }); st.addEventListener('touchmove', e => { if (pull && pull.on && e.cancelable) e.preventDefault(); }, { passive: false });
+    const mine = e => !!pull && pull.id === e.pointerId; st.addEventListener('pointerup', e => { if (mine(e)) up(true); }); st.addEventListener('pointercancel', e => { if (mine(e)) up(false); }); Guard(st, () => pull, () => up(false)); SS.holdTouch(st, { axis: 'x', when: () => !!pull }); st.addEventListener('touchmove', e => { if (pull && pull.on && e.cancelable) e.preventDefault(); }, { passive: false });
     $('#rV').addEventListener('input', e => { mode = 'aim'; put('v', +e.target.value); }); $('#rA').addEventListener('input', e => { mode = 'aim'; put('a', +e.target.value); });
-    $('#yGo').addEventListener('click', () => launch()); $('#yThree').addEventListener('click', three); $('#yReset').addEventListener('click', reset);
+    $('#yGo').addEventListener('click', main); $('#yThree').addEventListener('click', three); $('#yReset').addEventListener('click', reset);
+    $('#way').addEventListener('click', e => { const b = e.target.closest('button'); if (b) turn(b.dataset.w); });
+    $('#ask').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || locked()) return; guess = +b.dataset.g; dirty = true; save(); ui(); panel(); announce(`한 변 ${guess} 센티미터로 예상했어요.`); });
+    $('#szRows').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || fly || queue) return; put('size', +b.dataset.s); });
     $('#goal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; goal = b.dataset.g; save(); ui(); panel(); });
     $('#who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || who === b.dataset.w) return; who = b.dataset.w; dirty = true; save(); ui(); });
     $('#conds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.open) { open = open === b.dataset.open ? null : b.dataset.open; panel(); } else if (b.dataset.set) { const k = b.dataset.set, v = b.dataset.v; if (!fly) { mode = 'aim'; put(k, k === 'size' && v !== 'a4' ? +v : v); } } else if (b.dataset.t && !fly) { const k = b.dataset.t; put(k, cl(c[k] + +b.dataset.d, k === 'v' ? 2 : -10, k === 'v' ? 8 : 30)); } });
     $('#groups').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const n = +b.dataset.n, g = live(); if (g && g.n === n) return; pickN = n; if (mode === 'aim' && land) mode = 'full'; dirty = true; save(); ui(); panel(); });
   }
-  function key(e) { const d = { ArrowRight: ['v', 1], ArrowLeft: ['v', -1], ArrowUp: ['a', 5], ArrowDown: ['a', -5] }[e.key]; if (d && !fly) { e.preventDefault(); put(d[0], cl(c[d[0]] + d[1], d[0] === 'v' ? 2 : -10, d[0] === 'v' ? 8 : 30)); } else if (e.key === ' ' && !(e.target.closest && e.target.closest('button,a,input,summary'))) { e.preventDefault(); if (!fly && !queue) launch(); } }
-  return { draw() { draw(); dirty = true; }, init, step, resize, key, use(k) { if (!fly) { if (c.kind !== k) put('kind', k); else { dirty = true; ui(); } } }, redraw() { readTok(); dirty = true; panel(); }, stop() { queue = 0; if (fly) { fly = null; const g = live(); if (g && !g.runs.length) { G.pop(); serial--; } land = g && g.runs.length ? g.runs[g.runs.length - 1] : null; mode = land ? 'full' : 'aim'; hold = 1; } pull = null; dirty = true; ui(); panel(); },
-    wipe() { store.del('fly'); fly = null; queue = 0; open = null; load(); hold = 1; cam = null; if (W) resize(); }, state: () => ({ c, goal, mode, flying: !!fly, queue, G: G.map(g => ({ n: g.n, c: g.c, runs: g.runs.map(r => [r.d, r.t, r.dv, r.da]) })), rival: rival() && rival().n, judge: $('#judge').textContent, cam }), size: () => [W, H], has: () => G.length > 0, shown, conds: () => c, sum: () => { const g = live(); return { cur: land && g ? land : null, g: g ? { n: g.runs.length, t: mean(g, 't'), d: mean(g, 'd') } : null, judge: $('#judge').textContent }; }, hand: () => at(...held(0)) };
+  function key(e) { if (locked() && /^Arrow/.test(e.key)) return; const d = { ArrowRight: ['v', 1], ArrowLeft: ['v', -1], ArrowUp: ['a', 5], ArrowDown: ['a', -5] }[e.key]; if (d && !fly) { e.preventDefault(); put(d[0], cl(c[d[0]] + d[1], d[0] === 'v' ? 2 : -10, d[0] === 'v' ? 8 : 30)); } else if (e.key === ' ' && !(e.target.closest && e.target.closest('button,a,input,summary'))) { e.preventDefault(); main(); } }
+  function halt() { queue = 0; if (fly) { fly = null; const g = live(); if (g && !g.runs.length) { G.pop(); serial--; } land = g && g.runs.length ? g.runs[g.runs.length - 1] : null; mode = land ? 'full' : 'aim'; hold = 1; } pull = null; dirty = true; }
+  return { draw() { draw(); dirty = true; }, init, step, resize, key, use(k) { if (!fly) { if (locked() && c.kind !== k) turn('free'); if (c.kind !== k) put('kind', k); else { dirty = true; ui(); } } }, redraw() { readTok(); dirty = true; panel(); }, stop() { halt(); ui(); panel(); },
+    wipe() { store.del('fly'); fly = null; queue = 0; open = null; load(); hold = 1; cam = null; if (W) resize(); }, state: () => ({ way, guess, pull: !!pull, c, goal, mode, flying: !!fly, queue, G: G.map(g => ({ n: g.n, c: g.c, runs: g.runs.map(r => [r.d, r.t, r.dv, r.da]) })), rival: rival() && rival().n, judge: $('#judge').textContent, cam }), size: () => [W, H], has: () => G.length + park.G.length > 0 || !!guess, study: () => way === 'size' ? `크기 탐구${guess ? ` · 내 예상 ${guess} cm` : ''}${SZ.filter(s => runsOf(s) >= FIRST).map(s => { const g = G.find(q => q.c.size === s); return ` · ${s} cm ${g.runs.length}번 평균 ${mean(g, 'd').toFixed(2)} m`; }).join('')}` : '', shown, conds: () => c, sum: () => { const g = live(); return { cur: land && g ? land : null, g: g ? { n: g.runs.length, t: mean(g, 't'), d: mean(g, 'd') } : null, judge: $('#judge').textContent }; }, hand: () => at(...held(0)) };
 })();
 
-const APP_VERSION = '1.00', APP_DATE = '2026-12-27';
-const UPDATES = [{ v: APP_VERSION, d: APP_DATE, t: ['처음 만들었어요.'] }];
+const APP_VERSION = '1.10', APP_DATE = '2027-01-02';
+const UPDATES = [
+  { v: APP_VERSION, d: APP_DATE, t: ['「크기 탐구」가 생겼어요. 한 변이 5, 10, 15, 20 cm인 종이 가운데 어느 것이 멀리 갈지 먼저 예상하고 날려요.', '3번 날린 뒤 10번까지 이어 날려, 3번 평균과 10번 평균을 견줄 수 있어요.', '끌다가 손을 놓친 채 멈추면 비행기와 종이가 제자리로 돌아가요.'] },
+  { v: '1.00', d: '2026-12-27', t: ['처음 만들었어요.'] },
+];
 (() => {
   const { $, el } = SS;
   Object.assign(SS.ICONS, {
@@ -2353,7 +2461,7 @@ const UPDATES = [{ v: APP_VERSION, d: APP_DATE, t: ['처음 만들었어요.'] }
     if (id === 'fold') { const n = FoldView.now(), [w, h] = FoldView.size(); if (!w) return null; return { svg: capBox(FoldView, $('#foldCv'), w, h, [[20, 34, n.name, 'start', phone() ? 18 : 24, 700], [w - 20, 34, n.end ? '다 접었어요' : `${n.i + 1}/${n.n}단계`, 'end', phone() ? 14 : 18, 500, '--text-2']]), bg: '--stage-bench', title: '종이비행기 접기와 탐구', flashEl: $('#foldStage'), cond: `${n.name} · A4 종이(210 × 297 mm)`, state: n.end ? '모든 차례를 마친 비행기' : `지금 차례: ${n.step}` }; }
     const c = FlyView.conds(), s = FlyView.sum(), [w, h] = FlyView.size(), S = FlyView.shown; if (!w) return null; const T = s.cur;
     return { svg: capBox(FlyView, $('#flyCv'), w, h, T ? [[w - 20, 40, `${T.t.toFixed(2)}초`, 'end', phone() ? 24 : 36, 800], [w - 20, phone() ? 62 : 68, `${T.d.toFixed(1)} m`, 'end', phone() ? 15 : 18, 500, '--text-2']] : []), title: '종이비행기 접기와 탐구', flashEl: $('#flyStage'),
-      cond: `${S.kind(c)} · 종이 ${S.size(c)} · 뒷날개 ${S.elev(c)} · 빠르기 ${S.v(c)} · 각도 ${S.a(c)} · 던진 높이 1.5 m`, state: (T ? `비행시간 ${T.t.toFixed(2)}초 · 비행 거리 ${T.d.toFixed(1)} m · ${s.g.n}번 평균 ${s.g.t.toFixed(2)}초, ${s.g.d.toFixed(1)} m. ` : '아직 날리지 않았어요. ') + (/달랐|달라요/.test(s.judge) ? s.judge : '') };
+      cond: `${S.kind(c)} · 종이 ${S.size(c)} · 뒷날개 ${S.elev(c)} · 빠르기 ${S.v(c)} · 각도 ${S.a(c)} · 던진 높이 1.5 m`, state: FlyView.study() || (T ? `비행시간 ${T.t.toFixed(2)}초 · 비행 거리 ${T.d.toFixed(1)} m · ${s.g.n}번 평균 ${s.g.t.toFixed(2)}초, ${s.g.d.toFixed(1)} m. ` : '아직 날리지 않았어요. ') + (/달랐|달라요/.test(s.judge) ? s.judge : '') };
   }
   const relay = () => { if (SS.screen() === 'fly') FlyView.resize(); else FoldView.resize(); };
   let ready = false;
@@ -2362,8 +2470,8 @@ const UPDATES = [{ v: APP_VERSION, d: APP_DATE, t: ['처음 만들었어요.'] }
     screens: [{ id: 'fold', label: '접기', icon: 'fold' }, { id: 'fly', label: '날리기', icon: 'plane' }],
     theory: () => THEORY.map(c => `<article class="tcard"><h3>${c[0]}</h3>${c[1]}</article>`).join(''),
     help: {
-      how: '<ol><li><b>접기</b> — 살짝 들린 모서리를 점선까지 끌어요. 톡 눌러도 접혀요. 다 접으면 비행기를 끌어 돌려 볼 수 있어요.</li><li><b>날리기</b> — 비행기를 왼쪽으로 끌었다 놓아요. 길게 끌수록 빠르고, 아래로 끌수록 위로 던져요. 아래 막대와 단추로도 똑같이 던질 수 있어요.</li><li>같은 조건으로 3번 날려 평균을 내요. 그다음 조건을 하나만 바꾸어 앞 묶음과 견주어 보세요.</li></ol><h3>실제로 날릴 때의 약속</h3><ul><li>사람 얼굴 쪽으로 던지지 않고, 앞에 아무도 없을 때 던져요.</li><li>뾰족한 코 끝에 눈이 다치지 않게 해요.</li></ul>',
-      keys: '접기: <kbd>→</kbd> 한 번 접기 · <kbd>←</kbd> 되돌리기 · 다 접은 뒤에는 방향키로 돌리기<br>날리기: <kbd>←</kbd> <kbd>→</kbd> 빠르기 · <kbd>↑</kbd> <kbd>↓</kbd> 각도 · <kbd>Space</kbd> 날리기',
+      how: '<ol><li><b>접기</b> — 살짝 들린 모서리를 점선까지 끌어요. 톡 눌러도 접혀요. 다 접으면 비행기를 끌어 돌려 볼 수 있어요.</li><li><b>날리기</b> — 비행기를 왼쪽으로 끌었다 놓아요. 길게 끌수록 빠르고, 아래로 끌수록 위로 던져요. 아래 막대와 단추로도 똑같이 던질 수 있어요.</li><li>같은 조건으로 3번 날려 평균을 내요. 그다음 조건을 하나만 바꾸어 앞 묶음과 견주어 보세요. 3번을 날린 뒤에는 10번까지 이어 날릴 수도 있어요.</li><li><b>크기 탐구</b> — 한 변이 5, 10, 15, 20 cm인 종이 가운데 어느 것이 가장 멀리 갈지 먼저 골라요. 크기마다 3번은 직접 날리고, 나머지는 10번까지 이어 날려요. 이때 빠르기와 각도는 늘 같아요.</li></ol><h3>실제로 날릴 때의 약속</h3><ul><li>사람 얼굴 쪽으로 던지지 않고, 앞에 아무도 없을 때 던져요.</li><li>뾰족한 코 끝에 눈이 다치지 않게 해요.</li></ul>',
+      keys: '접기: <kbd>→</kbd> 한 번 접기 · <kbd>←</kbd> 되돌리기 · 다 접은 뒤에는 방향키로 돌리기<br>날리기: <kbd>←</kbd> <kbd>→</kbd> 빠르기 · <kbd>↑</kbd> <kbd>↓</kbd> 각도 · <kbd>Space</kbd> 날리기<br>끄는 도중: <kbd>Esc</kbd> 제자리로',
       model: '<ul><li>옆에서 본 움직임만 계산해요. 뒤집히거나 옆으로 기울거나 종이가 휘는 것은 넣지 않았어요.</li><li>값은 실제로 잰 기록이 아니라 견주기 위한 모형 값이에요. 비행기는 실제보다 크게 그렸어요.</li><li>던지는 높이는 1.5 m, 종이는 1 ㎡에 80 g으로 정했어요. 바람은 없어요.</li><li>던질 때마다 빠르기는 ±3 %, 각도는 ±1.5° 안에서 조금씩 달라져요.</li><li>던지는 학생을 바꾸면 그림만 달라져요. 비행 계산은 같아요.</li><li>날개의 넓이와 폭은 화면에서 접은 모양의 좌표로 구했어요. 작은 정사각형은 같은 비율로 줄였어요.</li><li>실속이 시작되는 각도와 뒷날개의 효과는 이 모형에서 정한 값이에요. 실제로는 뒷날개를 꺾으면 비행기의 자세와 공기 저항도 달라져요.</li></ul>'.replace('1 ㎡', '1 m<sup>2</sup>'),
       source: '<p>그림과 계산은 송쌤과학에서 만들었어요. 일부 그림은 생성형 AI로 만들었어요. 글꼴은 페이퍼로지(SIL Open Font License 1.1)예요.</p>',
     },
